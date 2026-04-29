@@ -5,7 +5,7 @@ dotenv.config();
 
 export const config = { // exportamos un objeto de configuración con las variables de entorno necesarias para la aplicación
   db: {
-    URI: process.env.DB_URI,
+    URI: process.env.MONGO_URI || process.env.DB_URI,
   },
   JWT: {
     secret: process.env.JWT_secret_key,

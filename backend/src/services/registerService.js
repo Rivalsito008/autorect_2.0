@@ -29,7 +29,7 @@ export const initiateRegistration = async ({ name, lastName, birthDate, email, p
   }
 
   const passwordHashed = await bcryptjs.hash(password, 10); // hasheamos la contraseña para no guardarla en texto plano
-  const verificationCode = crypto.randomBytes(3).toString("hex"); // generamos código OTP de verificación
+  const verificationCode = crypto.randomInt(100000, 999999).toString(); // generamos código OTP numérico de 6 dígitos
 
   const token = signVerificationToken( // firmamos token temporal con los datos del registro
     {

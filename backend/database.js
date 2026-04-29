@@ -1,7 +1,7 @@
 import mongoose from "mongoose"; // importamos Mongoose para conectar con la base
 import { config } from "./config.js"; // importamos la configuración
 
-mongoose.connect(config.db.URI); // conectamos a la base de datos
+mongoose.connect(config.db.URI).catch(error => console.error("Error initial connecting to DB:", error)); // conectamos a la base de datos
 
 //Comprobar que todo funciona
 const connection = mongoose.connection;

@@ -3,9 +3,9 @@ import { config } from "../../config.js";
 
 //TTLs centralizados
 export const TTL = {
-  ACCESS:       "5m", // Token de acceso: corto, renovable con refresh
-  REFRESH:      "5m", // Token de renovación: expira igual que el token de acceso
-  VERIFICATION: "5m", // Token de verificación de registro: expira rápido
+  ACCESS:       "8h", // Token de acceso: 8 horas
+  REFRESH:      "8h", // Token de renovación: 8 horas
+  VERIFICATION: "10m", // Token de verificación de registro: 10 minutos para ingresar el código OTP
 };
 
 //Firma

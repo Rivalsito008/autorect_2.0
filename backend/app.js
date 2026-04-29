@@ -1,7 +1,7 @@
 import express from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
-import productsRoutes from "./src/routes/products.js";
+import productRoutes from "./src/routes/productRoutes.js";
 import loginRoutes from "./src/routes/login.js";
 import logoutRoutes from "./src/routes/logout.js";
 import userRoutes from "./src/routes/users.js";
@@ -42,7 +42,7 @@ app.use(express.urlencoded({ extended: true })); // Middleware para parsear dato
 app.use("/api/login", loginRoutes);
 app.use("/api/logout", logoutRoutes);
 app.use("/api/refresh", refreshRoutes);
-app.use("/api/products", productsRoutes);
+app.use("/api/products", productRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/register", registerUsersRoutes);
 app.use("/api/password-recovery", passwordRecoveryRoutes);

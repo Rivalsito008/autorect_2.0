@@ -25,7 +25,7 @@ export const initiatePasswordRecovery = async ({ email }) => {
     return { ok: true, token: null };
   }
 
-  const verificationCode = crypto.randomBytes(3).toString("hex"); // generamos código OTP para recuperación
+  const verificationCode = crypto.randomInt(100000, 999999).toString(); // generamos código OTP numérico para recuperación
   const token = signVerificationToken({
     verificationCode,
     email,

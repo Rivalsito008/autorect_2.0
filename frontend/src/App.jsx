@@ -1,6 +1,7 @@
 import { BrowserRouter as Router } from "react-router";
 import AnimatedRoutes from "./components/AnimatedRoutes";
 import AdminLayout from "./components/AdminLayout";
+import PublicRoute from "./components/PublicRoute";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import OtpVerification from "./pages/OtpVerification";
@@ -13,12 +14,18 @@ import { Toaster } from "sonner";
 import { AuthProvider } from "./contexts/authContext";
 
 const appRoutes = [
-  { path: "/", element: <Login /> },
-  { path: "/register", element: <Register /> },
-  { path: "/register/otp", element: <OtpVerification /> },
-  // flujo de recuperación de contraseña (solicitud de correo + validación OTP)
-  { path: "/recover-password", element: <PasswordRecoveryRequest /> },
-  { path: "/recover-password/otp", element: <PasswordRecoveryOtp /> },
+  // Rutas públicas: si el usuario ya tiene sesión, PublicRoute lo redirige al dashboard
+  {
+    element: <PublicRoute />,
+    children: [
+      { path: "/", element: <Login /> },
+      { path: "/register", element: <Register /> },
+      { path: "/register/otp", element: <OtpVerification /> },
+      { path: "/recover-password", element: <PasswordRecoveryRequest /> },
+      { path: "/recover-password/otp", element: <PasswordRecoveryOtp /> },
+    ],
+  },
+  // Rutas privadas: AdminLayout ya redirige a "/" si no hay sesión activa
   {
     element: <AdminLayout />,
     children: [

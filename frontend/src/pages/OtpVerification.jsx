@@ -4,13 +4,14 @@ import { toast } from "sonner"; // Importación de la biblioteca de notificacion
 import { Button, buttonVariants } from "@/components/ui/button"; // Importación de componentes de botón personalizados para la interfaz de usuario
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"; // Importación de componentes de tarjeta personalizados para la interfaz de usuario
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp"; // Importación de componentes personalizados para la entrada de código OTP
+import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { Label } from "@/components/ui/label"; // Importación de componente de etiqueta personalizado para la interfaz de usuario
 
 // Componente de verificación OTP que maneja la validación del código OTP ingresado por el usuario y la funcionalidad de reenvío del código OTP
 function OtpVerification() {
   const navigate = useNavigate(); // Hook para manejar la navegación programática
-  const API_VERIFY = "http://localhost:3000/api/register/verifyCodeEmail"; // URL del endpoint para verificar el código OTP
-  const API_REGISTER = "http://localhost:3000/api/register"; // URL del endpoint para registrar un nuevo usuario (utilizado para reenviar el código OTP)
+  const API_VERIFY = "http://localhost:4000/api/register/verifyCodeEmail"; // URL del endpoint para verificar el código OTP
+  const API_REGISTER = "http://localhost:4000/api/register"; // URL del endpoint para registrar un nuevo usuario (utilizado para reenviar el código OTP)
   const [otpCode, setOtpCode] = useState(""); // Estado local para almacenar el código OTP ingresado por el usuario
   const [isSubmitting, setIsSubmitting] = useState(false); // Estado local para manejar el estado de envío del formulario de verificación OTP
   const [isResending, setIsResending] = useState(false); // Estado local para manejar el estado de reenvío del código OTP
@@ -120,7 +121,7 @@ function OtpVerification() {
               <form className="mt-3 space-y-5" onSubmit={handleSubmit}>
                 <div className="space-y-2">
                   <Label className="text-xs font-medium uppercase tracking-wider text-white/50">Código de verificación</Label>
-                  <InputOTP maxLength={6} value={otpCode} onChange={setOtpCode} containerClassName="justify-center">
+                  <InputOTP maxLength={6} value={otpCode} onChange={setOtpCode} pattern={REGEXP_ONLY_DIGITS} containerClassName="justify-center">
                     <InputOTPGroup className="rounded-xl border border-white/10 bg-white/4">
                       <InputOTPSlot index={0} className="h-11 w-11 border-white/10 text-white" />
                       <InputOTPSlot index={1} className="h-11 w-11 border-white/10 text-white" />
